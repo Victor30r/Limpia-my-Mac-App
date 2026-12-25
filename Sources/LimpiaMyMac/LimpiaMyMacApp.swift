@@ -6,8 +6,6 @@ struct LimpiaMyMacApp: App {
         WindowGroup {
             ContentView()
         }
-        .settings {
-            .defaultSize(width: 980, height: 700)
-        }
+        .defaultSize(width: 980, height: 700)
     }
 }
