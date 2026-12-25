@@ -6,7 +6,10 @@ Aplicación original para macOS creada con SwiftUI. Ofrece limpieza local con co
 
 - Escaneo de cachés y registros desde carpetas seleccionadas.
 - Detección recursiva de archivos grandes.
-- Detección de bundles `.app` para revisar aplicaciones.
+- Análisis del volumen, espacio ocupado y elementos limpiables.
+- Detección de bundles `.app` y desinstalación con archivos de soporte comunes.
+- Detección de archivos duplicados mediante SHA-256.
+- Revisión de elementos de inicio en `~/Library/LaunchAgents`.
 - Selección individual o total de resultados.
 - Movimiento de elementos a la Papelera, sin borrado directo.
 - Interfaz original, sin recursos gráficos de otras aplicaciones.
@@ -36,13 +39,14 @@ Las pruebas crean carpetas temporales y no modifican cachés, registros o aplica
 
 ## Seguridad
 
-- Solo escanea la carpeta que eliges en la interfaz.
+- Solo escanea carpetas seleccionadas o ubicaciones predeterminadas del usuario.
 - Los elementos seleccionados se mueven a la Papelera; no se eliminan directamente del disco.
-- La opción de aplicaciones mueve el bundle `.app` a la Papelera. No elimina archivos de soporte ubicados fuera del bundle.
+- La desinstalación mueve la app y archivos de soporte comunes de `~/Library` a la Papelera.
+- No modifica carpetas del sistema como `/System` o `/Library`.
 - No hay funciones de antivirus, sincronización en la nube o carga de archivos.
 
 ## Estructura
 
-- `Sources/LimpiaMyMacCore`: modelos, escaneo y movimiento a la Papelera.
-- `Sources/LimpiaMyMac`: aplicación e interfaz SwiftUI.
+- `Sources/LimpiaMyMacCore`: modelos, análisis, escaneo, duplicados y desinstalación.
+- `Sources/LimpiaMyMac`: aplicación e interfaces SwiftUI por sección.
 - `Tests/LimpiaMyMacTests`: pruebas del núcleo de limpieza.
