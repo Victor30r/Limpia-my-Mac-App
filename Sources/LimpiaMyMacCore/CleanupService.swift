@@ -406,7 +406,7 @@ public enum CleanupService {
             if data.isEmpty {
                 break
             }
-            hash.update(data)
+            hash.update(data: data)
         }
 
         return hash.finalize().map { String(format: "%02x", $0) }.joined()
