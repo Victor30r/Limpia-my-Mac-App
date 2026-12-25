@@ -3,6 +3,11 @@ import Foundation
 import LimpiaMyMacCore
 import SwiftUI
 
+private enum ScanOutcome: Sendable {
+    case success([CleanupItem])
+    case failure(String)
+}
+
 @MainActor
 struct ContentView: View {
     @State private var selectedCategory: CleanupCategory = .caches
@@ -42,7 +47,7 @@ struct ContentView: View {
                 Text("Limpia Local")
                     .font(.system(size: 28, weight: .bold, design: .rounded))
                 Text("Limpieza segura y local en tu Mac")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer()
             Label("Solo en tu Mac", systemImage: "lock.shield")
@@ -68,7 +73,7 @@ struct ContentView: View {
     private var folderRow: some View {
         HStack(spacing: 12) {
             Image(systemName: "folder")
-                .foregroundStyle(.accentColor)
+                .foregroundColor(.accentColor)
             Text(folderURL.path)
                 .lineLimit(1)
                 .truncationMode(.middle)
@@ -103,7 +108,7 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if items.isEmpty {
                 Text("Escanea la carpeta para ver elementos aquí.")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(items, id: \.id) { item in
@@ -122,18 +127,18 @@ struct ContentView: View {
             HStack {
                 Text(statusMessage)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer()
                 if !selectedIDs.isEmpty {
                     Text("\(selectedIDs.count) seleccionados · \(formattedTotalSelectedSize)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             if let errorMessage {
                 Text(errorMessage)
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundColor(.red)
             }
             HStack {
                 Button("Escanear carpeta") {
@@ -148,7 +153,7 @@ struct ContentView: View {
                 Spacer()
                 Text("Los elementos se moverán a la Papelera")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }
@@ -198,7 +203,7 @@ struct ContentView: View {
         let requestedCategory = selectedCategory
 
         Task {
-            let result: Result<[CleanupItem], String> = await Task.detached {
+            let result: ScanOutcome = await Task.detached {
                 do {
                     let scanned = try CleanupService.scan(
                         category: requestedCategory,
@@ -271,14 +276,14 @@ private struct CategoryCardView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Image(systemName: category.systemImage)
                     .font(.title2)
-                    .foregroundStyle(isSelected ? Color.white : Color.accentColor)
+                    .foregroundColor(isSelected ? Color.white : Color.accentColor)
                 Text(category.title)
                     .font(.headline)
-                    .foregroundStyle(isSelected ? Color.white : Color.primary)
+                    .foregroundColor(isSelected ? Color.white : Color.primary)
                 Text(category.subtitle)
                     .font(.caption)
                     .multilineTextAlignment(.leading)
-                    .foregroundStyle(isSelected ? Color.white.opacity(0.82) : Color.secondary)
+                    .foregroundColor(isSelected ? Color.white.opacity(0.82) : Color.secondary)
             }
             .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
             .padding(14)
@@ -300,14 +305,14 @@ private struct CleanupRowView: View {
         Button(action: onToggle) {
             HStack(spacing: 12) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    .foregroundColor(isSelected ? Color.accentColor : Color.secondary)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(item.name)
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Text(item.url.path)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -315,7 +320,7 @@ private struct CleanupRowView: View {
                 Text(item.formattedSize)
                     .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             .padding(.vertical, 6)
         }
